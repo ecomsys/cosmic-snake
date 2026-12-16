@@ -14,8 +14,8 @@ describe('keyboard navigation helpers', () => {
 
   it('moves horizontally between mode buttons and stops at the edge', () => {
     const rects = [
-      rect(500, 200, 140, 42), // Classic
-      rect(646, 200, 140, 42), // Arcade
+      rect(500, 200, 140, 42), // Arcade
+      rect(646, 200, 140, 42), // Classic
       rect(430, 270, 200, 50), // Start
     ];
     expect(spatialNext(rects, 0, 'right')).toBe(1);

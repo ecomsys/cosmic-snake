@@ -35,7 +35,7 @@ const particles = new ParticleSystem();
 const anims = new EatAnimations();
 const audio = new AudioManager({ musicOn: settings.get('musicOn'), sfxOn: settings.get('sfxOn'), musicVolume: settings.get('musicVolume'), sfxVolume: settings.get('sfxVolume') });
 
-let engine = new SnakeEngine({ mode: 'classic' });
+let engine = new SnakeEngine({ mode: 'arcade' });
 let state = 'menu'; // menu | playing | paused | gameover | victory
 let currentLevelId = null;
 let rafId = null; let lastTs = 0; let accumulator = 0; let visualTime = 0;
@@ -382,7 +382,7 @@ function runCountdown(onDone) {
 function startGame(mode, levelId = null) {
   if (mobileMode) return;
   cancelCountdown();
-  const m = mode || screens.mode || 'classic';
+  const m = mode || screens.mode || 'arcade';
   if (m === 'arcade') {
     const id = levelId ?? screens.nextUncompleted();
     if (!isFinite(id) || !campaign.isUnlocked(id)) return;

@@ -29,7 +29,7 @@ export class Screens {
     this.campaign = campaign || null;
     this.cb = callbacks; this.installManager = installManager;
     this.renderer = renderer;
-    this.mode = 'classic';
+    this.mode = 'arcade';
     this.currentLevelId = null;
     this.levelsReturn = null;
     this.lastVictory = null;

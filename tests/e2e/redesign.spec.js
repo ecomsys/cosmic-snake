@@ -23,6 +23,7 @@ async function selected(page) {
 }
 
 async function startClassic(page) {
+  await page.click('[data-mode="classic"]');
   await page.click('#btn-start');
   await expect(page.locator('#screen-game')).toHaveClass(/show/);
   await page.waitForFunction(() => window.__cosmicSnake.state() === 'playing');
@@ -171,14 +172,18 @@ test('main menu keyboard navigation: arrows, Enter and Space; focus leaves the h
   expect(outline).not.toBe('none');
 
   await page.keyboard.press('ArrowUp');
-  expect(await selected(page)).toBe('classic');
+  expect(await selected(page)).toBe('arcade');
   await page.keyboard.press('ArrowRight');
+  expect(await selected(page)).toBe('classic');
+  await page.keyboard.press('ArrowLeft');
   expect(await selected(page)).toBe('arcade');
   await page.keyboard.press('Enter');
   expect(await page.evaluate(() => window.__cosmicSnake.screens.mode)).toBe('arcade');
   await expect(page.locator('#btn-choose-level')).toBeVisible();
   expect(await selected(page)).toBe('arcade');
 
+  await page.keyboard.press('ArrowRight');
+  expect(await selected(page)).toBe('classic');
   await page.keyboard.press('ArrowDown');
   expect(await selected(page)).toBe('btn-choose-level');
   await page.keyboard.press('Enter');
@@ -201,8 +206,8 @@ test('main menu keyboard navigation: arrows, Enter and Space; focus leaves the h
 
 test('locked level cards are skipped and cannot start from the keyboard', async ({ page }) => {
   await page.keyboard.press('ArrowUp');
-  await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page.locator('#levels-overlay')).toHaveClass(/show/);

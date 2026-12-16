@@ -16,6 +16,7 @@ async function boot(page, { width = 1366, height = 820, path = '/' } = {}) {
 }
 
 async function startClassic(page) {
+  await page.click('[data-mode="classic"]');
   await page.click('#btn-start');
   await expect(page.locator('#screen-game')).toHaveClass(/show/);
   await page.waitForFunction(() => window.__cosmicSnake.state() === 'playing');
@@ -568,6 +569,7 @@ test.describe('real pickup audio output', () => {
       api.audio.setMusicEnabled(false);
       api.settings.set({ musicOn: false });
     });
+    await page.click('[data-mode="classic"]');
     await page.click('#btn-start');
     await expect(page.locator('#screen-game')).toHaveClass(/show/);
     await page.waitForFunction(() => window.__cosmicSnake.state() === 'playing');

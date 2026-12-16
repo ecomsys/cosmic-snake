@@ -21,6 +21,7 @@ test('menu loads with mode switch and portal link', async ({ page }) => {
 });
 
 test('start classic shows game screen and HUD', async ({ page }) => {
+  await page.click('[data-mode="classic"]');
   await page.click('#btn-start');
   await expect(page.locator('#screen-game')).toHaveClass(/show/);
   await expect(page.locator('#hud-score')).toHaveText('0');
@@ -30,6 +31,7 @@ test('start classic shows game screen and HUD', async ({ page }) => {
 });
 
 test('pause and resume keeps state', async ({ page }) => {
+  await page.click('[data-mode="classic"]');
   await page.click('#btn-start');
   await page.waitForFunction(() => window.__cosmicSnake.state() === 'playing');
   await page.waitForTimeout(400);
@@ -78,6 +80,7 @@ test('install button hidden without beforeinstallprompt', async ({ page }) => {
 });
 
 test('wall death shows game over with score', async ({ page }) => {
+  await page.click('[data-mode="classic"]');
   await page.click('#btn-start');
   await page.waitForTimeout(300);
   await page.evaluate(() => {
