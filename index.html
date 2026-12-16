@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Snake — Neon Arcade</title>
+  <meta name="description" content="Cosmic Snake is a neon space arcade game. Guide a glowing snake, collect fruit, clear 20 Arcade levels and reach the exit tunnel in Classic and Arcade modes." />
+  <!--seo-->
+  <script>
+    (function(){try{var p=location.pathname.split('/').filter(Boolean);var lang=null;for(var i=p.length-1;i>=0;i--){if(p[i]==='index.html')continue;if(p[i]==='ru'||p[i]==='en'){lang=p[i];break;}break;}if(!lang){var s=localStorage.getItem('cosmic-universe-lang');if(s==='ru'||s==='en')lang=s;}if(!lang){var b=(navigator.languages||[navigator.language||'en'])[0].split('-')[0];lang=(b==='ru')?'ru':'en';}document.documentElement.lang=lang;window.__cosmicSnakeLang=lang;}catch(e){window.__cosmicSnakeLang='en';}})();
+  </script>
+  <script>
+    // Avoid a flash of the desktop UI on phones: set the mobile layout class
+    // before the stylesheet paints. main.js keeps it in sync on resize.
+    (function () {
+      try { if (window.innerWidth < 768) document.documentElement.classList.add('mobile-mode'); } catch (e) {}
+    })();
+  </script>
+  <script>
+    // Capture the one-shot install prompt before the app module runs.
+    // src/pwa/install.js adopts this stashed event when it binds.
+    window.__cosmicInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      window.__cosmicInstallPrompt = event;
+    });
+  </script>
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <section id="mobile-showcase" aria-labelledby="mobile-showcase-title">
+    <a id="btn-mobile-back" class="menu-corner-btn back-link mobile-back-corner" data-portal href="https://ecomsys.github.io/cosmic-games/en/">
+      <svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+      <span data-i18n="mobile.backToUniverse">BACK TO UNIVERSE</span>
+    </a>
+    <div class="mobile-stage">
+      <p class="mobile-kicker" data-i18n="mobile.kicker">COSMIC UNIVERSE</p>
+      <div class="logo mobile-logo">COSMIC <span>SNAKE</span></div>
+      <p class="subtitle mobile-subtitle" data-i18n="menu.subtitle">Neon Arcade</p>
+      <div class="mobile-art-wrap">
+        <canvas id="mobile-art-canvas" width="680" height="340" aria-hidden="true"></canvas>
+      </div>
+      <h1 id="mobile-showcase-title" class="mobile-headline" data-i18n="mobile.headline">BIG ADVENTURE AWAITS!</h1>
+      <p class="mobile-desc" data-i18n="mobile.desktopOnly">This game is designed exclusively for desktop devices.</p>
+      <p class="mobile-desc" data-i18n="mobile.bestExperience">For the best gaming experience, please open Universe on a computer or laptop.</p>
+    </div>
+  </section>
+
+  <main id="screen-menu" class="screen show">
+    <div class="menu-topbar">
+      <a class="menu-corner-btn back-link" data-portal href="https://ecomsys.github.io/cosmic-games/en/"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg><span data-i18n="menu.backToUniverse">Back to Universe</span></a>
+      <span class="lang-pill" role="group" aria-label="Language">
+        <button type="button" id="menu-lang-en" class="lang-pill-btn" aria-pressed="true">EN</button>
+        <button type="button" id="menu-lang-ru" class="lang-pill-btn" aria-pressed="false">RU</button>
+      </span>
+    </div>
+
+    <div class="menu-hero">
+      <div class="logo">COSMIC <span>SNAKE</span></div>
+      <p class="subtitle" data-i18n="menu.subtitle">Neon Arcade</p>
+      <p class="campaign-note" data-i18n="menu.campaign">20-level campaign</p>
+      <canvas id="menu-snake-canvas" width="640" height="120" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="menu-layout">
+      <div class="mode-row" role="group" aria-label="Mode">
+        <button type="button" class="mode-btn mode-active" data-mode="classic" aria-pressed="true" data-i18n="menu.classic">Classic</button>
+        <button type="button" class="mode-btn" data-mode="arcade" aria-pressed="false" data-i18n="menu.arcade">Arcade</button>
+      </div>
+      <div class="menu-primary-row">
+        <button type="button" id="btn-start" class="btn btn-primary btn-big" data-i18n="menu.start">Start Game</button>
+        <button type="button" id="btn-choose-level" class="btn btn-secondary btn-big" data-i18n="menu.chooseLevel">Choose Level</button>
+      </div>
+      <p id="menu-next-hint" class="hint" hidden></p>
+      <div class="menu-secondary-row">
+        <button type="button" id="btn-settings-menu" class="btn btn-quiet" data-i18n="menu.settings">Settings</button>
+        <button type="button" id="btn-records-menu" class="btn btn-quiet" data-i18n="menu.records">Records</button>
+        <button type="button" id="btn-rules-menu" class="btn btn-quiet" data-i18n="menu.rules">How to Play</button>
+        <button type="button" id="btn-install-menu" class="btn btn-quiet" hidden data-i18n="pwa.installApp">Install App</button>
+      </div>
+    </div>
+    <p id="install-unavailable-menu" class="hint menu-bottom-hint" hidden data-i18n="pwa.installUnavailable">Installation is not available in this browser.</p>
+    <p class="hint menu-bottom-hint"><span data-i18n="menu.hint">Arrows or WASD steer · Space pauses · Enter selects</span></p>
+  </main>
+
+  <main id="screen-game" class="screen">
+    <header id="hud">
+      <div class="hud-zone hud-zone-main">
+        <div class="hud-stat hud-primary"><span data-i18n="hud.score">Score</span><strong id="hud-score">0</strong></div>
+        <div class="hud-stat"><span data-i18n="hud.best">Best</span><strong id="hud-best">0</strong></div>
+      </div>
+      <div class="hud-zone hud-zone-info">
+        <div class="hud-stat"><span data-i18n="hud.length">Length</span><strong id="hud-length">5</strong></div>
+        <div class="hud-stat"><span data-i18n="hud.mode">Mode</span><strong id="hud-mode">Classic</strong></div>
+        <div class="hud-stat" id="hud-level-stat" hidden><span data-i18n="hud.level">Level</span><strong id="hud-level">1</strong></div>
+        <div class="hud-stat" id="hud-fruits-stat" hidden><span data-i18n="hud.fruits">Fruit</span><strong id="hud-fruits">0/5</strong></div>
+        <div class="hud-stat hud-arena-stat" id="hud-arena-stat" hidden><span data-i18n="hud.arena">Arena</span><strong id="hud-arena">—</strong></div>
+        <div class="hud-goal" id="hud-goal" hidden></div>
+      </div>
+      <div class="hud-zone hud-zone-status">
+        <div class="hud-effects">
+          <span id="hud-shield" class="effect" data-i18n="hud.shield">Shield</span>
+          <span id="hud-slow" class="effect" data-i18n="hud.slow">Slow</span>
+          <span id="hud-boost" class="effect" data-i18n="hud.boost">Boost</span>
+        </div>
+        <div class="hud-buttons">
+          <button type="button" id="btn-fullscreen-hud" class="icon-btn" data-i18n-aria="hud.fullscreen" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          </button>
+          <button type="button" id="btn-pause-hud" class="icon-btn" data-i18n-aria="hud.pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="stage">
+      <canvas id="game-canvas" width="896" height="588" aria-label="Cosmic Snake game"></canvas>
+    </div>
+  </main>
+
+  <div id="levels-overlay" class="overlay">
+    <div class="panel panel-levels modal-panel" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+      <div class="levels-head">
+        <div>
+          <h2 id="levels-title" data-i18n="levelsSelect.title">Arcade Campaign</h2>
+          <p class="levels-subtitle" data-i18n="levelsSelect.subtitle">Clear a level to unlock the next one.</p>
+        </div>
+        <span class="levels-progress" id="levels-progress"></span>
+      </div>
+      <div id="levels-grid" class="levels-grid"></div>
+      <div class="levels-footer">
+        <button type="button" id="btn-levels-close" class="btn btn-primary back-link"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg><span data-i18n="levelsSelect.close">Back</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-overlay" class="overlay">
+    <div class="panel modal-panel modal-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-emblem emblem-cyan" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" class="em-ring" /><path d="M25 22v20M39 22v20" class="em-stroke" /><circle cx="32" cy="32" r="31" class="em-orbit" /></svg>
+      </div>
+      <p class="modal-kicker" data-i18n="pause.kicker">Take a breath</p>
+      <h2 id="pause-title" class="modal-title" data-i18n="pause.title">Paused</h2>
+      <p class="modal-sub" data-i18n="pause.subtitle">Your run is safe. Resume when you are ready.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-resume" class="btn btn-primary" data-i18n="pause.resume">Resume</button>
+        <button type="button" id="btn-pause-settings" class="btn" data-i18n="pause.settings">Settings</button>
+        <button type="button" id="btn-restart" class="btn" data-i18n="pause.restart">Restart</button>
+        <button type="button" id="btn-quit-menu" class="btn btn-ghost" data-i18n="pause.menu">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quit-confirm" class="overlay overlay-deep">
+    <div class="panel modal-panel modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="quit-title">
+      <div class="modal-emblem emblem-gold" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" class="em-ring" /><path d="M32 20v16M32 43v.5" class="em-stroke" /></svg>
+      </div>
+      <h2 id="quit-title" class="modal-title" data-i18n="pause.quitTitle">Leave this run?</h2>
+      <p class="modal-sub" data-i18n="pause.quitConfirm">Exit the current game and return to the main menu?</p>
+      <div class="modal-actions modal-actions-row">
+        <button type="button" id="btn-quit-no" class="btn btn-primary" data-i18n="common.no" data-nav-default>No</button>
+        <button type="button" id="btn-quit-yes" class="btn btn-danger" data-i18n="common.yes">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-overlay" class="overlay">
+    <div class="panel panel-wide modal-panel modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <div class="modal-emblem emblem-cyan" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="9" class="em-ring" /><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" class="em-stroke" /><circle cx="32" cy="32" r="20" class="em-orbit" /></svg>
+        </div>
+        <div>
+          <p class="modal-kicker" data-i18n="settings.kicker">Audio & display</p>
+          <h2 id="settings-title" class="modal-title" data-i18n="settings.title">Settings</h2>
+        </div>
+      </div>
+      <div class="settings-list" id="settings-list">
+        <label class="setting-row"><span data-i18n="settings.music">Music</span><input type="checkbox" id="set-music" checked /></label>
+        <label class="setting-row"><span data-i18n="settings.musicVolume">Music Volume</span><input type="range" id="set-music-vol" min="0" max="1" step="0.01" value="0.25" /></label>
+        <label class="setting-row"><span data-i18n="settings.sfx">Game Sounds</span><input type="checkbox" id="set-sfx" checked /></label>
+        <label class="setting-row"><span data-i18n="settings.sfxVolume">Sounds Volume</span><input type="range" id="set-sfx-vol" min="0" max="1" step="0.01" value="0.5" /></label>
+        <label class="setting-row"><span data-i18n="settings.fullscreen">Fullscreen</span><input type="checkbox" id="set-fullscreen" /></label>
+        <div class="setting-row"><span data-i18n="settings.language">Language</span>
+          <span class="lang-switch">
+            <button type="button" id="set-lang-en" class="btn btn-small">EN</button>
+            <button type="button" id="set-lang-ru" class="btn btn-small">RU</button>
+          </span>
+        </div>
+        <div class="setting-row" id="settings-app-row" hidden>
+          <span data-i18n="settings.app">App</span>
+          <span class="install-actions">
+            <button type="button" id="btn-install-settings" class="btn btn-small" hidden data-i18n="settings.installApp">Install App</button>
+            <span id="install-status-settings" class="install-status" hidden data-i18n="pwa.installed">Installed</span>
+          </span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-settings-close" class="btn btn-primary" data-i18n="settings.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="records-overlay" class="overlay">
+    <div class="panel panel-wide modal-panel modal-records" role="dialog" aria-modal="true" aria-labelledby="records-title">
+      <div class="modal-head">
+        <div class="modal-emblem emblem-gold" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M20 12h24v10c0 8-5 14-12 16-7-2-12-8-12-16V12Z" class="em-ring" /><path d="M20 16h-8c0 8 3 12 9 13M44 16h8c0 8-3 12-9 13M32 38v10M23 52h18" class="em-stroke" /></svg>
+        </div>
+        <div>
+          <p class="modal-kicker" data-i18n="records.kicker">Hall of fame</p>
+          <h2 id="records-title" class="modal-title" data-i18n="records.title">Records</h2>
+        </div>
+      </div>
+      <div class="records-modes">
+        <div class="record-card record-classic">
+          <span class="record-icon" aria-hidden="true">∞</span>
+          <div><span data-i18n="records.classicBest">Classic Best</span><strong id="rec-classic">0</strong><small data-i18n="records.classicHint">Endless Classic run</small></div>
+        </div>
+        <div class="record-card record-arcade">
+          <span class="record-icon" aria-hidden="true">★</span>
+          <div><span data-i18n="records.arcadeBest">Arcade Best</span><strong id="rec-arcade">0</strong><small data-i18n="records.arcadeHint">Best campaign score</small></div>
+        </div>
+      </div>
+      <div class="records-mini">
+        <div><span data-i18n="records.maxLength">Max Length</span><strong id="rec-maxlen">0</strong></div>
+        <div><span data-i18n="records.gamesPlayed">Games Played</span><strong id="rec-played">0</strong></div>
+      </div>
+      <h3 class="records-subtitle" data-i18n="records.lastGames">Last Games</h3>
+      <div class="records-table-wrap">
+        <table id="records-last">
+          <thead><tr><th data-i18n="records.mode">Mode</th><th data-i18n="records.score">Score</th><th data-i18n="records.length">Length</th><th data-i18n="records.date">Date</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-records-close" class="btn btn-primary" data-i18n="records.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rules-overlay" class="overlay">
+    <div class="panel panel-wide modal-panel modal-rules" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <div class="modal-head rules-head">
+        <div class="modal-emblem emblem-cyan" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M12 16c7-2 14-1 20 3 6-4 13-5 20-3v30c-7-2-14-1-20 3-6-4-13-5-20-3V16Z" class="em-ring" /><path d="M32 19v30M20 25h6M20 32h6M38 25h6M38 32h6" class="em-stroke" /></svg>
+        </div>
+        <div>
+          <p class="modal-kicker" data-i18n="rules.kicker">Pilot manual</p>
+          <h2 id="rules-title" class="modal-title" data-i18n="rules.title">How to Play</h2>
+          <p class="modal-sub" data-i18n="rules.subtitle">Everything you need to survive the neon galaxy.</p>
+        </div>
+      </div>
+      <div class="rules-scroll" id="rules-scroll" tabindex="-1">
+        <section class="rules-section">
+          <h3 data-i18n="rules.sections.general.title">1. General rules</h3>
+          <ul class="rules-list">
+            <li data-i18n="rules.sections.general.steer">Steer the snake with the Arrow keys or WASD. It keeps moving in the current direction until you turn it.</li>
+            <li data-i18n="rules.sections.general.collect">Move the head onto an item to collect it. The head is the glowing cartoon face at the front.</li>
+            <li data-i18n="rules.sections.general.grow">Every fruit adds growth to the snake. Growth is added on the next move, so the body follows smoothly.</li>
+            <li data-i18n="rules.sections.general.score">Each item gives its own points. The HUD shows your score, current length and active effects.</li>
+            <li data-i18n="rules.sections.general.collide">A collision with the arena edge, void, a wall, an obstacle, the exit tunnel while it is closed, or your own body ends the run. A shield can absorb one collision.</li>
+            <li data-i18n="rules.sections.general.pause">Press Space, Esc or P, or click the Pause button in the HUD, to pause. Press Space or choose Resume to continue without losing score or progress.</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3 data-i18n="rules.sections.classic.title">2. Classic Mode</h3>
+          <ul class="rules-list">
+            <li data-i18n="rules.sections.classic.goal">Classic is an endless run on the full 32 × 21 grid. There is no exit tunnel; your goal is a new personal best.</li>
+            <li data-i18n="rules.sections.classic.score">Fruit gives points and makes the snake faster. Every ordinary fruit adds 1 growth; golden fruit adds 2.</li>
+            <li data-i18n="rules.sections.classic.grow">The snake grows longer with every bite, so plan your turns before the board becomes cramped.</li>
+            <li data-i18n="rules.sections.classic.bonuses">Ordinary fruit is mixed: apple, strawberry, orange and carrot give 10 points; cherry and banana give 15. A bonus item appears every 5–9 fruit, and crystals appear every 8–12 fruit.</li>
+            <li data-i18n="rules.sections.classic.special">Crystals give a short speed boost. A rare Star Core appears every 55–85 seconds. Shield and Slow bonuses help you survive.</li>
+            <li data-i18n="rules.sections.classic.records">Your best Classic score, max length and last games are saved locally and stay after reload or language change.</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3 data-i18n="rules.sections.arcade.title">3. Arcade Mode and the campaign</h3>
+          <ul class="rules-list">
+            <li data-i18n="rules.sections.arcade.campaign">Arcade contains a campaign of 20 levels. Each level has its own arena shape, obstacles, starting length, speed and fruit mix.</li>
+            <li data-i18n="rules.sections.arcade.goal">Every level sets a fruit target. Collect that many fruit to open the exit tunnel. The HUD shows the target and whether the tunnel is open.</li>
+            <li data-i18n="rules.sections.arcade.exit">When the target is reached, the exit tunnel opens and stays open. The level still needs one more step from you: the snake must enter the tunnel.</li>
+            <li data-i18n="rules.sections.arcade.reach">After the tunnel opens, follow the glowing rings and reach its cell. Touching the tunnel while it is still closed is a collision.</li>
+            <li data-i18n="rules.sections.arcade.complete">The level is complete only when the head enters the open tunnel. Then the level reward is added to your score and victory is saved. Clearing a level unlocks the next one.</li>
+            <li data-i18n="rules.sections.arcade.stars">Stars: 3 for reaching the tunnel within the level fruit target × 9 seconds, 2 within 1.8 × that time, otherwise 1. Only the best result is kept; a worse replay never lowers your stars or best score.</li>
+            <li class="rules-callout" data-i18n="rules.sections.arcade.tunnelNote">Important: completing the fruit objective does not finish the level. You must personally guide the snake into the opened tunnel.</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3 data-i18n="rules.itemsTitle">4. All items</h3>
+          <p class="rules-intro" data-i18n="rules.itemsIntro">These are the real items in the game. Board bonuses disappear after their timer runs out; the countdown is shown by blinking just before expiry.</p>
+          <div id="rules-items" class="rules-items"></div>
+        </section>
+
+        <section class="rules-section">
+          <h3 data-i18n="rules.controlsTitle">5. Controls</h3>
+          <div class="rules-controls">
+            <div class="control-row"><span class="keys"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span data-i18n="rules.controls.steer">Steer the snake during a run.</span></div>
+            <div class="control-row"><span class="keys"><kbd>Space</kbd></span><span data-i18n="rules.controls.pause">During a run: pause and resume. In a menu or dialog: activate the selected item.</span></div>
+            <div class="control-row"><span class="keys"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span><span data-i18n="rules.controls.nav">Move the selection between menu items, mode buttons, level cards and dialog buttons.</span></div>
+            <div class="control-row"><span class="keys"><kbd>Enter</kbd></span><span data-i18n="rules.controls.enter">Activate the selected menu item, mode, level card or dialog button.</span></div>
+            <div class="control-row"><span class="keys"><kbd>Esc</kbd> <kbd>P</kbd></span><span data-i18n="rules.controls.esc">Also pause during a run; Esc closes the top dialog. Esc is not required for any action.</span></div>
+            <div class="control-row"><span class="keys"><span class="key-label" data-i18n="rules.controls.mouseKey">Mouse</span></span><span data-i18n="rules.controls.mouse">Click any button or level card. Hover states are visual only; clicking works everywhere.</span></div>
+            <div class="control-row"><span class="keys"><span class="key-label" data-i18n="rules.controls.hudKey">HUD</span></span><span data-i18n="rules.controls.hud">Fullscreen toggles the browser fullscreen mode. Pause opens the pause dialog. Music is controlled in Settings.</span></div>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-rules-close" class="btn btn-primary" data-i18n="rules.close" data-nav-default>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="victory-overlay" class="overlay">
+    <div class="panel modal-panel modal-victory" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="modal-emblem emblem-gold" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="m32 7 7.3 15.2 16.7 2.3-12.1 11.7 2.9 16.6L32 44.8l-14.8 8 2.9-16.6L8 24.5l16.7-2.3L32 7Z" class="em-ring" /><circle cx="32" cy="32" r="31" class="em-orbit" /></svg>
+      </div>
+      <p class="modal-kicker" data-i18n="victory.kicker">Tunnel cleared</p>
+      <h2 id="victory-title" class="modal-title" data-i18n="victory.title">Level Complete!</h2>
+      <p id="victory-level-name" class="modal-sub"></p>
+      <div id="victory-stars" class="victory-stars" role="img" aria-label="Stars"></div>
+      <p id="victory-rating" class="victory-rating"></p>
+      <p id="victory-progress" class="victory-progress"></p>
+      <p id="victory-best" class="victory-best" hidden></p>
+      <div class="records-grid result-grid">
+        <div><span data-i18n="victory.score">Score</span><strong id="victory-score">0</strong></div>
+        <div><span data-i18n="victory.fruits">Fruit collected</span><strong id="victory-fruits">0</strong></div>
+        <div><span data-i18n="victory.length">Length</span><strong id="victory-length">0</strong></div>
+        <div><span data-i18n="victory.reward">Level reward</span><strong id="victory-next">—</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-next-level" class="btn btn-primary" data-i18n="victory.nextLevel" data-nav-default>Next Level</button>
+        <button type="button" id="btn-replay-level" class="btn" data-i18n="victory.replay">Replay Level</button>
+        <button type="button" id="btn-victory-levels" class="btn btn-ghost" data-i18n="victory.menu">Level Select</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="campaign-done-overlay" class="overlay">
+    <div class="panel modal-panel modal-victory" role="dialog" aria-modal="true" aria-labelledby="campaign-done-title">
+      <div class="modal-emblem emblem-gold" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="m10 22 12 10 10-16 10 16 12-10-4 24H14L10 22Z" class="em-ring" /><path d="M17 52h30" class="em-stroke" /><circle cx="32" cy="32" r="31" class="em-orbit" /></svg>
+      </div>
+      <p class="modal-kicker" data-i18n="victory.kicker">Campaign cleared</p>
+      <h2 id="campaign-done-title" class="modal-title" data-i18n="campaignDone.title">Campaign Complete!</h2>
+      <p class="modal-sub" data-i18n="campaignDone.body">You cleared all 20 levels.</p>
+      <div class="records-grid result-grid">
+        <div><span data-i18n="campaignDone.totalBest">Best total</span><strong id="campaign-total">0</strong></div>
+        <div><span data-i18n="records.gamesPlayed">Games Played</span><strong id="campaign-games">0</strong></div>
+      </div>
+      <div class="modal-actions two">
+        <button type="button" id="btn-campaign-levels" class="btn btn-primary" data-i18n="campaignDone.levels" data-nav-default>Level Select</button>
+        <button type="button" id="btn-campaign-menu" class="btn" data-i18n="campaignDone.menu">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameover-overlay" class="overlay">
+    <div class="panel modal-panel modal-gameover" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="modal-emblem emblem-danger" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" class="em-ring" /><path d="M22 22l20 20M42 22 22 42" class="em-stroke" /><circle cx="32" cy="32" r="31" class="em-orbit" /></svg>
+      </div>
+      <p class="modal-kicker" data-i18n="gameOver.kicker">Signal lost</p>
+      <h2 id="gameover-title" class="modal-title" data-i18n="gameOver.title">Game Over</h2>
+      <p id="go-cause" class="modal-sub"></p>
+      <p id="go-record" class="new-record" data-i18n="gameOver.newRecord">New record!</p>
+      <div class="records-grid result-grid">
+        <div><span data-i18n="gameOver.score">Score</span><strong id="go-score">0</strong></div>
+        <div><span data-i18n="gameOver.best">Best</span><strong id="go-best">0</strong></div>
+        <div><span data-i18n="results.length">Length</span><strong id="go-length">0</strong></div>
+      </div>
+      <div class="modal-actions two">
+        <button type="button" id="btn-play-again" class="btn btn-primary" data-i18n="gameOver.playAgain" data-nav-default>Play Again</button>
+        <button type="button" id="btn-gameover-menu" class="btn" data-i18n="gameOver.menu">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="update-dialog" class="overlay" hidden>
+    <div class="panel modal-panel modal-confirm" role="alertdialog" aria-modal="true" aria-label="Update">
+      <div class="modal-emblem emblem-cyan" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" class="em-ring" /><path d="M32 20v24M22 34l10 10 10-10" class="em-stroke" /></svg>
+      </div>
+      <h2 class="modal-title" data-i18n="common.updateAvailable">A new version is available.</h2>
+      <div class="modal-actions modal-actions-row">
+        <button type="button" id="btn-update-later" class="btn" data-i18n="common.later">Later</button>
+        <button type="button" id="btn-update-now" class="btn btn-primary" data-i18n="common.updateNow" data-nav-default>Update now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="countdown-overlay" class="overlay overlay-deep" hidden aria-hidden="true">
+    <div id="countdown-text" class="countdown-number">3</div>
+  </div>
+
+  <div id="fullscreen-overlay" class="overlay overlay-deep" data-fullscreen-modal role="dialog" aria-modal="true" aria-labelledby="fullscreen-title">
+    <div class="panel modal-panel modal-confirm" role="dialog" aria-modal="true" aria-labelledby="fullscreen-title">
+      <div class="modal-emblem emblem-cyan" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" class="em-ring" /><path d="M22 22h20v20H22z" class="em-stroke" /><circle cx="32" cy="32" r="31" class="em-orbit" /></svg>
+      </div>
+      <p class="modal-kicker" data-i18n="fullscreen.kicker">Display</p>
+      <h2 id="fullscreen-title" class="modal-title" data-i18n="fullscreen.title">Fullscreen</h2>
+      <p class="modal-sub" data-i18n="fullscreen.body">Cosmic Snake is recommended to run in fullscreen mode.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-fullscreen-ok" class="btn btn-primary" data-i18n="common.ok" data-nav-default>OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

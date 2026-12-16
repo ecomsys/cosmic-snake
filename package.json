@@ -1,0 +1,21 @@
+{
+  "name": "cosmic-snake",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cosmic Snake — a neon arcade game.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

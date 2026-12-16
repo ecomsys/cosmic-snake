@@ -1,0 +1,416 @@
+{
+  "seoTitle": "Cosmic Snake — Neon Arcade",
+  "seoDescription": "Cosmic Snake is a neon space arcade game. Guide a glowing snake, collect fruit, clear 20 Arcade levels and reach the exit tunnel in Classic and Arcade modes.",
+  "pwa": {
+    "name": "Snake",
+    "installApp": "Install App",
+    "installUnavailable": "Installation is not available in this browser.",
+    "installed": "Installed",
+    "installing": "Installing…"
+  },
+  "menu": {
+    "title": "COSMIC SNAKE",
+    "subtitle": "Neon Arcade",
+    "start": "Start Game",
+    "classic": "Classic",
+    "arcade": "Arcade",
+    "settings": "Settings",
+    "records": "Records",
+    "rules": "How to Play",
+    "backToUniverse": "Back to Universe",
+    "hint": "Arrows or WASD steer · Space pauses · Enter selects",
+    "campaign": "20-level campaign",
+    "chooseLevel": "Choose Level",
+    "level": "Level"
+  },
+  "hud": {
+    "score": "Score",
+    "best": "Best",
+    "length": "Length",
+    "mode": "Mode",
+    "modeClassic": "Classic",
+    "modeArcade": "Arcade",
+    "shield": "Shield",
+    "slow": "Slow",
+    "boost": "Boost",
+    "pause": "Pause",
+    "fullscreen": "Fullscreen",
+    "musicOn": "Music On",
+    "musicOff": "Music Off",
+    "level": "Level",
+    "fruits": "Fruit",
+    "exitOpen": "Exit open — reach the tunnel!",
+    "exitClosed": "Tunnel closed",
+    "arena": "Arena"
+  },
+  "pause": {
+    "kicker": "Take a breath",
+    "title": "Paused",
+    "subtitle": "Your run is safe. Resume when you are ready.",
+    "resume": "Resume",
+    "settings": "Settings",
+    "restart": "Restart",
+    "menu": "Main Menu",
+    "quit": "Quit to Menu",
+    "quitTitle": "Leave this run?",
+    "quitConfirm": "Exit the current game and return to the main menu?"
+  },
+  "settings": {
+    "kicker": "Audio & display",
+    "title": "Settings",
+    "music": "Music",
+    "musicVolume": "Music Volume",
+    "sfx": "Game Sounds",
+    "sfxVolume": "Sounds Volume",
+    "fullscreen": "Fullscreen",
+    "language": "Language",
+    "app": "App",
+    "installApp": "Install App",
+    "close": "Close"
+  },
+  "records": {
+    "kicker": "Hall of fame",
+    "title": "Records",
+    "classicBest": "Classic Best",
+    "arcadeBest": "Arcade Best",
+    "classicHint": "Endless Classic run",
+    "arcadeHint": "Best campaign score",
+    "maxLength": "Max Length",
+    "gamesPlayed": "Games Played",
+    "lastGames": "Last Games",
+    "mode": "Mode",
+    "score": "Score",
+    "length": "Length",
+    "date": "Date",
+    "empty": "No games yet. Play your first game!",
+    "close": "Close"
+  },
+  "rules": {
+    "kicker": "Pilot manual",
+    "title": "How to Play",
+    "subtitle": "Everything you need to survive the neon galaxy.",
+    "body": "Steer the snake, collect fruit, avoid walls and your tail, and reach the opened exit tunnel in Arcade.",
+    "sections": {
+      "general": {
+        "title": "1. General rules",
+        "steer": "Steer the snake with the Arrow keys or WASD. It keeps moving in the current direction until you turn it.",
+        "collect": "Move the head onto an item to collect it. The head is the glowing cartoon face at the front.",
+        "grow": "Every fruit adds growth to the snake. Growth is added on the next move, so the body follows smoothly.",
+        "score": "Each item gives its own points. The HUD shows your score, current length and active effects.",
+        "collide": "A collision with the arena edge, void, a wall, an obstacle, the exit tunnel while it is closed, or your own body ends the run. A shield can absorb one collision.",
+        "pause": "Press Space, Esc or P, or click the Pause button in the HUD, to pause. Press Space or choose Resume to continue without losing score or progress."
+      },
+      "classic": {
+        "title": "2. Classic Mode",
+        "goal": "Classic is an endless run on the full 32 × 21 grid. There is no exit tunnel; your goal is a new personal best.",
+        "score": "Fruit gives points and makes the snake faster. Every ordinary fruit adds 1 growth; golden fruit adds 2.",
+        "grow": "The snake grows longer with every bite, so plan your turns before the board becomes cramped.",
+        "bonuses": "Ordinary fruit is mixed: apple, strawberry, orange and carrot give 10 points; cherry and banana give 15. A bonus item appears every 5–9 fruit, and crystals appear every 8–12 fruit.",
+        "special": "Crystals give a short speed boost. A rare Star Core appears every 55–85 seconds. Shield and Slow bonuses help you survive.",
+        "records": "Your best Classic score, max length and last games are saved locally and stay after reload or language change."
+      },
+      "arcade": {
+        "title": "3. Arcade Mode and the campaign",
+        "campaign": "Arcade contains a campaign of 20 levels. Each level has its own arena shape, obstacles, starting length, speed and fruit mix.",
+        "goal": "Every level sets a fruit target. Collect that many fruit to open the exit tunnel. The HUD shows the target and whether the tunnel is open.",
+        "exit": "When the target is reached, the exit tunnel opens and stays open. The level still needs one more step from you: the snake must enter the tunnel.",
+        "reach": "After the tunnel opens, follow the glowing rings and reach its cell. Touching the tunnel while it is still closed is a collision.",
+        "complete": "The level is complete only when the head enters the open tunnel. Then the level reward is added to your score and victory is saved. Clearing a level unlocks the next one.",
+        "stars": "Stars depend on the real result. 1 star: reach the open tunnel after collecting the fruit goal. 2 stars: complete the goal, reach the good score threshold and finish within the level par time. 3 stars: complete the goal, reach the high score threshold (on special levels it requires collecting the golden fruit or crystal) and finish within the tight par time. Every level has its own thresholds based on its fruit target, fruit mix, reward, special items and speed. Only a completed goal earns stars; the best result is saved, and a worse replay never lowers your stars or best score.",
+        "tunnelNote": "Important: completing the fruit objective does not finish the level. You must personally guide the snake into the opened tunnel."
+      }
+    },
+    "itemsTitle": "4. All items",
+    "itemsIntro": "These are the real items in the game. Board bonuses disappear after their timer runs out; the countdown is shown by blinking just before expiry.",
+    "items": {
+      "apple": {
+        "name": "Apple",
+        "points": "+10 points",
+        "effect": "Growth +1. Ordinary fruit.",
+        "note": "Main fruit in Classic and in many Arcade levels."
+      },
+      "strawberry": {
+        "name": "Strawberry",
+        "points": "+10 points",
+        "effect": "Growth +1. Ordinary fruit.",
+        "note": "Same value as an apple; appears in Classic and in several Arcade levels."
+      },
+      "orange": {
+        "name": "Orange",
+        "points": "+10 points",
+        "effect": "Growth +1. Ordinary fruit.",
+        "note": "Appears in Classic and in Arcade fruit mixes."
+      },
+      "carrot": {
+        "name": "Carrot",
+        "points": "+10 points",
+        "effect": "Growth +1. Ordinary fruit.",
+        "note": "Appears in Classic and in Arcade fruit mixes."
+      },
+      "cherry": {
+        "name": "Cherry",
+        "points": "+15 points",
+        "effect": "Growth +1. Rare fruit.",
+        "note": "Less common than 10-point fruit and worth more points."
+      },
+      "banana": {
+        "name": "Banana",
+        "points": "+15 points",
+        "effect": "Growth +1. Rare fruit.",
+        "note": "Less common than 10-point fruit and worth more points."
+      },
+      "gold": {
+        "name": "Golden Fruit",
+        "points": "+50 points",
+        "effect": "Growth +2.",
+        "note": "Appears once in some Arcade levels after you collect half of the fruit target. Stays on the board for 15 seconds."
+      },
+      "crystal": {
+        "name": "Energy Crystal",
+        "points": "+30 points",
+        "effect": "Growth +1. Gives +2 speed for 4 seconds.",
+        "note": "In Classic it appears every 8–12 fruit. In Arcade it appears on selected levels and returns after a cooldown. Stays on the board for 10 seconds."
+      },
+      "starCore": {
+        "name": "Star Core",
+        "points": "+100 points",
+        "effect": "Growth +2.",
+        "note": "Classic only: a rare timed item that appears every 55–85 seconds and stays for 6 seconds."
+      },
+      "shield": {
+        "name": "Shield",
+        "points": "0 points",
+        "effect": "Absorbs one collision, turns the snake away, then gives 1.5 seconds of invulnerability.",
+        "note": "Appears every 5–9 fruit in Classic and stays on the board for 15 seconds. Some Arcade levels place a shield at the start. An active shield stays until it absorbs a hit."
+      },
+      "slow": {
+        "name": "Slow",
+        "points": "0 points",
+        "effect": "Slows the snake to 70% speed for 10 seconds.",
+        "note": "Appears every 5–9 fruit in Classic and stays on the board for 15 seconds."
+      }
+    },
+    "controlsTitle": "5. Controls",
+    "controls": {
+      "steer": "Steer the snake during a run.",
+      "pause": "During a run: pause and resume. In a menu or dialog: activate the selected item.",
+      "nav": "Move the selection between menu items, mode buttons, level cards and dialog buttons.",
+      "enter": "Activate the selected menu item, mode, level card or dialog button.",
+      "esc": "Also pause during a run; Esc closes the top dialog. Esc is not required for any action.",
+      "mouseKey": "Mouse",
+      "mouse": "Click any button or level card. Hover states are visual only; clicking works everywhere.",
+      "hudKey": "HUD",
+      "hud": "Fullscreen toggles the browser fullscreen mode. Pause opens the pause dialog. Music is controlled in Settings."
+    },
+    "close": "Close"
+  },
+  "gameOver": {
+    "kicker": "Signal lost",
+    "title": "Game Over",
+    "wall": "You hit the arena wall.",
+    "self": "You ran into your own tail.",
+    "obstacle": "You hit an energy cube.",
+    "score": "Score",
+    "best": "Best",
+    "newRecord": "New record!",
+    "playAgain": "Play Again",
+    "retryLevel": "Retry Level",
+    "menu": "Main Menu"
+  },
+  "victory": {
+    "kicker": "Tunnel cleared",
+    "title": "Level Complete!",
+    "score": "Score",
+    "fruits": "Fruit collected",
+    "length": "Length",
+    "reward": "Level reward",
+    "nextLevel": "Next Level",
+    "replay": "Replay Level",
+    "menu": "Level Select",
+    "campaignDone": "Finish Campaign",
+    "rating": {
+      "one": "Level Completed!",
+      "two": "Great Job!",
+      "three": "Excellent!"
+    },
+    "nextStar": "Next star: score ≥ {score} and finish within {time} s",
+    "maxStars": "Maximum result for this level!",
+    "bestSaved": "Best saved result on this level: {stars} of 3"
+  },
+  "campaignDone": {
+    "title": "Campaign Complete!",
+    "body": "You cleared all 20 levels. The Cosmic Snake is free!",
+    "totalBest": "Best total",
+    "menu": "Main Menu",
+    "levels": "Level Select"
+  },
+  "levelsSelect": {
+    "title": "Arcade Campaign",
+    "subtitle": "Clear a level to unlock the next one.",
+    "progress": "{done} of {total} levels cleared",
+    "locked": "Locked",
+    "completed": "Completed",
+    "play": "Available",
+    "close": "Back",
+    "best": "Best",
+    "stars": "Stars"
+  },
+  "results": {
+    "title": "Game Over",
+    "length": "Length",
+    "time": "Time"
+  },
+  "bonus": {
+    "sphere": "Energy Sphere",
+    "apple": "Apple",
+    "strawberry": "Strawberry",
+    "cherry": "Cherry",
+    "orange": "Orange",
+    "banana": "Banana",
+    "carrot": "Carrot",
+    "gold": "Golden Fruit",
+    "crystal": "Energy Crystal",
+    "starCore": "Star Core",
+    "slow": "Slow",
+    "shield": "Shield",
+    "shieldUsed": "Shield used!",
+    "shieldGot": "Shield active"
+  },
+  "levels": {
+    "l1": {
+      "name": "First Bite",
+      "desc": "A cosy rounded hall. Collect 5 apples and roll to the tunnel."
+    },
+    "l2": {
+      "name": "Crossroads",
+      "desc": "A plus-shaped arena with two columns. Six fruits wait in the four arms."
+    },
+    "l3": {
+      "name": "Ring Road",
+      "desc": "Run the ring around the central island; the tunnel waits at the bottom right."
+    },
+    "l4": {
+      "name": "Hourglass",
+      "desc": "Two wide halls squeeze into a narrow waist with energy bars and pillars."
+    },
+    "l5": {
+      "name": "H-Bridge",
+      "desc": "Two tall halls joined by one bridge. Cross it and watch for gold."
+    },
+    "l6": {
+      "name": "Diamond Cut",
+      "desc": "A diamond arena tapering to a top tunnel. Crystal blocks guard the middle."
+    },
+    "l7": {
+      "name": "Arrowhead",
+      "desc": "A launch hall and a long arrow wedge pointing to the exit."
+    },
+    "l8": {
+      "name": "T-Tower",
+      "desc": "A wide top hall opens into a deep vertical stem; the tunnel is at the bottom."
+    },
+    "l9": {
+      "name": "Bowtie",
+      "desc": "Two wide halls pinch through a narrow neck. Find the right line."
+    },
+    "l10": {
+      "name": "Stairway",
+      "desc": "Five rising terraces lead to the top-right tunnel. Gold and shield are on offer."
+    },
+    "l11": {
+      "name": "Keyhole",
+      "desc": "A round upper chamber drains into a narrow shaft; the tunnel sits at the bottom."
+    },
+    "l12": {
+      "name": "Figure Eight",
+      "desc": "Two loop halls share one bridge. Crystal barriers narrow the side lanes."
+    },
+    "l13": {
+      "name": "Crescent",
+      "desc": "A tall left spine with two open arms. The island splits the inner route."
+    },
+    "l14": {
+      "name": "Four Rooms",
+      "desc": "Four corner rooms joined by a cross of corridors. Shield at the start."
+    },
+    "l15": {
+      "name": "Spiral Heart",
+      "desc": "A winding spiral with linked rings; the heart tunnel opens last."
+    },
+    "l16": {
+      "name": "Ziggurat",
+      "desc": "A stepped pyramid with seven tiers. Bars funnel every climb to the top tunnel."
+    },
+    "l17": {
+      "name": "Twin Halls",
+      "desc": "A wide left hall, a thin neck and a right hall. Loop back to the lower-left tunnel."
+    },
+    "l18": {
+      "name": "Three Towers",
+      "desc": "Three chambers linked by two bridges. Start right, finish in the left tower."
+    },
+    "l19": {
+      "name": "Citadel",
+      "desc": "An octagonal fortress with a cross-shaped core. Thread the four crystal gates."
+    },
+    "l20": {
+      "name": "Star Core",
+      "desc": "The final four-point star. Crystal and energy bars guard the path to the top tunnel."
+    }
+  },
+  "fullscreen": {
+    "kicker": "Display",
+    "title": "Fullscreen",
+    "body": "Cosmic Snake is recommended to run in fullscreen mode."
+  },
+  "common": {
+    "loading": "Loading…",
+    "updateAvailable": "A new version is available.",
+    "updateNow": "Update now",
+    "later": "Later",
+    "yes": "Yes",
+    "no": "No",
+    "cancel": "Cancel",
+    "ok": "OK"
+  },
+  "mobile": {
+    "kicker": "COSMIC UNIVERSE",
+    "headline": "BIG ADVENTURE AWAITS!",
+    "desktopOnly": "This game is designed exclusively for desktop devices.",
+    "bestExperience": "For the best gaming experience, please open Universe on a computer or laptop.",
+    "backToUniverse": "BACK TO UNIVERSE",
+    "title": "Cosmic Snake is desktop only",
+    "body": "This game needs a keyboard and a larger screen. Please open it on a desktop computer."
+  },
+  "notify": {
+    "crystalBonus": "CRYSTAL BONUS +{points}",
+    "shieldUp": "SHIELD UP",
+    "slowDown": "SLOW DOWN",
+    "objective": "OBJECTIVE COMPLETE",
+    "exitOpened": "EXIT OPENED",
+    "levelComplete": "LEVEL COMPLETE",
+    "shieldBroken": "SHIELD BROKEN"
+  },
+  "shapes": {
+    "rounded": "Rounded Hall",
+    "cross": "Crossroads",
+    "ring": "Ring Road",
+    "hourglass": "Hourglass",
+    "hshape": "H-Bridge",
+    "diamond": "Diamond Cut",
+    "arrow": "Arrowhead",
+    "tshape": "T-Tower",
+    "bowtie": "Bowtie",
+    "stair": "Stairway",
+    "keyhole": "Keyhole",
+    "figure8": "Figure Eight",
+    "cshape": "Crescent",
+    "fourRooms": "Four Rooms",
+    "spiral": "Spiral Heart",
+    "ziggurat": "Ziggurat",
+    "asym": "Twin Halls",
+    "triple": "Three Towers",
+    "citadel": "Citadel",
+    "star": "Star Core"
+  }
+}
